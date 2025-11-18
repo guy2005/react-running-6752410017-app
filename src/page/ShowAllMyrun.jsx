@@ -42,7 +42,7 @@ const ShowAllMyrun = () => {
     }
   };
 
-  // **แก้ไข: รับ imageUrl เข้ามาเพื่อลบไฟล์จาก Storage**
+  // **การลบ: เพิ่ม Dialog ยืนยันการลบ**
   const handleDelete = async (runId, imageUrl) => {
     const confirmDelete = window.confirm("คุณต้องการลบข้อมูลนี้หรือไม่?");
     
@@ -193,13 +193,14 @@ const ShowAllMyrun = () => {
                       </td>
                       <td className="border border-gray-300 px-4 py-3 text-center">
                         <div className="flex gap-3 justify-center">
+                          {/* ปุ่ม แก้ไข จะเปิดไปยังหน้ำจอ “แก้ไขข้อมูลกำรวิ่ง” */}
                           <Link
                             to={`/update-myrun?id=${run.id}`}
                             className="text-blue-600 hover:text-blue-800 font-medium"
                           >
                             แก้ไข
                           </Link>
-                          {/* **ส่ง run.run_image_url เข้าไปใน handleDelete ด้วย** */}
+                          {/* **ปุ่ม ลบ จะเรียก handleDelete พร้อมยืนยัน** */}
                           <button
                             onClick={() => handleDelete(run.id, run.run_image_url)}
                             className="text-red-600 hover:text-red-800 font-medium"
